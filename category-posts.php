@@ -1,7 +1,7 @@
 <?php 
 include 'partials/header.php';
 
-//fetch posts if id is set
+
 if(isset($_GET['id'])){
     $id=filter_var($_GET['id'], FILTER_SANITIZE_NUMBER_INT);
     $query= "SELECT * FROM posts WHERE category_id=$id ORDER BY date_time DESC";
@@ -35,7 +35,7 @@ if(isset($_GET['id'])){
           <img src="./images/<?= $post['thumbnail'] ?>" >
         </div>
         <div class="post__info">
-          <?php // fetch category from categories using category_id
+          <?php 
           $category_id = $post['category_id'];
           $category_query = "SELECT * FROM categories WHERE id=$category_id";
           $category_result = mysqli_query($connection, $category_query);
@@ -52,7 +52,7 @@ if(isset($_GET['id'])){
 
           <div class="post__author">
             <?php
-            // Fetch author from users table using author id
+
             $author_id = $post['author_id'];
             $author_query = "SELECT * FROM users WHERE id=$author_id";
             $author_result = mysqli_query($connection, $author_query);
@@ -84,9 +84,8 @@ if(isset($_GET['id'])){
         </p>
     </div>
 <?php endif ?>
-<!--=====================================================================
-==========================END OF THE POSTS===============================
-=================================================================== -->
+
+
 <section class="category__buttons">
     <div class="container category__buttons-container">
         <?php 
@@ -99,7 +98,7 @@ if(isset($_GET['id'])){
         <?php endwhile?>
     </div>
   </section>
-<!--=======================END OF CATEGORY ===================================-->
+
 
 
 <?php

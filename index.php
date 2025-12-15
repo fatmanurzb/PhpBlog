@@ -1,12 +1,10 @@
 <?php 
 include 'partials/header.php';
 
-//featured
+
 $featured_query="SELECT * FROM posts WHERE is_featured=1";
 $featured_result=mysqli_query($connection,$featured_query);
 $featured=mysqli_fetch_assoc($featured_result);
-
-//fetch 9post
 
 
 $query="SELECT * FROM posts WHERE is_featured=0 ORDER BY date_time DESC LIMIT 9";
@@ -55,9 +53,7 @@ $posts=mysqli_query($connection,$query);
         </div>
     </section>
     <?php endif ?> 
-    <!-- ===================END OF FEATURED================-->
 
-<!-- #region POSTS -->
 
 <section class="posts <?= $featured ? '' : 'section__extra-margin' ?>">
   <div class="container posts__container">
@@ -67,7 +63,7 @@ $posts=mysqli_query($connection,$query);
           <img src="./images/<?= $post['thumbnail'] ?>" >
         </div>
         <div class="post__info">
-          <?php // fetch category from categories using category_id
+          <?php 
           $category_id = $post['category_id'];
           $category_query = "SELECT * FROM categories WHERE id=$category_id";
           $category_result = mysqli_query($connection, $category_query);
@@ -84,7 +80,7 @@ $posts=mysqli_query($connection,$query);
 
           <div class="post__author">
             <?php
-            // Fetch author from users table using author id
+
             $author_id = $post['author_id'];
             $author_query = "SELECT * FROM users WHERE id=$author_id";
             $author_result = mysqli_query($connection, $author_query);
@@ -105,14 +101,10 @@ $posts=mysqli_query($connection,$query);
     <?php endwhile; ?>
   </div>
 </section>
-<!-- #endregion POSTS -->
 
 
 
 
-    <!--=====================================================================
-    ==========================END OF THE POSTS===============================
-  =================================================================== -->
   <section class="category__buttons">
     <div class="container category__buttons-container">
         <?php 
@@ -125,7 +117,9 @@ $posts=mysqli_query($connection,$query);
         <?php endwhile?>
     </div>
   </section>
-  <!--=======================END OF CATEGORY ===================================-->
+
+
+  
 <?php
 include './partials/footer.php';
 ?>

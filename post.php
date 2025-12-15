@@ -1,7 +1,6 @@
 <?php 
 include 'partials/header.php';
 
-//fetch 9post
 
 
 if(isset($_GET['id'])){

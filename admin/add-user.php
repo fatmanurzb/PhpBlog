@@ -2,10 +2,10 @@
 include "partials/header.php";
 if(!isset($_SESSION['user_is_admin'])){
     header("location: " . ROOT_URL . "logout.php");
-    //destroy all sessions and redirect user to login page
     session_destroy();
 }
-//get beck form DATA IF THERE IS A REGISTRATION ERROR
+
+
 $firstname=$_SESSION['add-user-data']['firstname'] ?? null;
 $lastname=$_SESSION['add-user-data']['lastname'] ?? null;
 $username=$_SESSION['add-user-data']['username'] ?? null;
@@ -13,7 +13,7 @@ $email=$_SESSION['add-user-data']['email'] ?? null;
 $createpassword=$_SESSION['add-user-data']['createpassword'] ?? null;
 $confirmpassword = $_SESSION['add-user-data']['confirmpassword'] ?? null;
 
-//delete add-user data session
+
 unset($_SESSION['add-user-data']);
 
 

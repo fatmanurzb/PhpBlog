@@ -5,7 +5,6 @@ include "partials/header.php";
 $category_query = "SELECT * FROM categories";
 $categories=mysqli_query($connection,$category_query);
 
-// fetch post data from database if id is set
 if(isset($_GET['id'])){
     $id=filter_var($_GET['id'],FILTER_SANITIZE_NUMBER_INT);
     $query="SELECT * FROM posts WHERE id= $id";

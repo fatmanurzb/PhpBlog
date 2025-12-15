@@ -7,4 +7,12 @@ if(!isset($_SESSION['user-id'])) {
 }
 
 ?>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+</html>
 

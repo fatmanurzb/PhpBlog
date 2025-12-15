@@ -1,7 +1,6 @@
 <?php
 require 'partials/header.php';
 
-//if input is there
 if((isset($_GET['search'])) && isset($_GET['submit'])){
     $search=filter_var($_GET['search'], FILTER_SANITIZE_FULL_SPECIAL_CHARS);
     $query="SELECT * FROM posts WHERE title like '%$search%' ORDER BY date_time DESC";
@@ -23,7 +22,7 @@ if((isset($_GET['search'])) && isset($_GET['submit'])){
         </div>
         <div class="post__info">
         <?php
-        //fetch category
+
         $category_id=$post['category_id'];
         $category_query="SELECT * FROM categories WHERE id=$category_id";
         $category_result=mysqli_query($connection,$category_query);
@@ -65,9 +64,10 @@ if((isset($_GET['search'])) && isset($_GET['submit'])){
         <p>No post found for this search</p>
     </div>
 <?php endif?>
-    <!--=====================================================================
-    ==========================END OF THE POSTS===============================
-  =================================================================== -->
+
+
+
+
   <section class="category__buttons">
     <div class="container category__buttons-container">
         <?php 
@@ -80,7 +80,8 @@ if((isset($_GET['search'])) && isset($_GET['submit'])){
         <?php endwhile?>
     </div>
   </section>
-  <!--=======================END OF CATEGORY ===================================-->
+
+
 <?php
 include './partials/footer.php';
 ?>

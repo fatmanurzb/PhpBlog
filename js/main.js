@@ -15,7 +15,7 @@ try {
   openNavBtn.addEventListener("click", openNav);
   closeNavBtn.addEventListener("click", closeNav);
 } catch (error) {
-  //   console.error("Error occurred in toggle functionality:", error);
+
 }
 if (window.innerWidth <= 600)
   try {
@@ -40,5 +40,5 @@ if (window.innerWidth <= 600)
 
     window.onload = showSidebar;
   } catch (error) {
-    //   console.error("Error occurred in sidebar functionality:", error);
+
   }
